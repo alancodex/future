@@ -1,0 +1,52 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-ink: #05030b;
+  --color-violet: #8000ff;
+  --color-lilac: #a855f7;
+  --color-mute: #a1a1aa;
+  --font-sans: 'Manrope Variable', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; color-scheme: dark; }
+  body { @apply bg-ink text-white font-sans antialiased; overflow-x: clip; }
+  h1, h2, h3 { text-wrap: balance; letter-spacing: -0.03em; }
+  p { text-wrap: pretty; }
+  :focus-visible { outline: 2px solid var(--color-lilac); outline-offset: 3px; }
+}
+
+@utility btn { @apply inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-full px-6 text-sm font-semibold transition duration-300 hover:-translate-y-0.5; }
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-7xl px-5 sm:px-8; }
+  .h2 { @apply text-4xl font-bold leading-[1.08] sm:text-5xl lg:text-6xl; }
+  .btn-primary { @apply btn bg-violet text-white hover:bg-[#9125ff] hover:shadow-[0_10px_36px_-10px_#8000ff]; }
+  .btn-ghost { @apply btn border border-white/15 bg-white/[0.03] hover:border-lilac/60 hover:bg-white/[0.07]; }
+  .field { @apply w-full rounded-xl border border-white/12 bg-white/[0.04] px-4 py-3 text-white placeholder:text-mute/60 focus:border-lilac focus:outline-none; }
+}
+
+/* Arco fino, tirado da arte da marca */
+.arc { position: absolute; border: 1px solid rgb(128 0 255 / .45); border-radius: 50%; pointer-events: none; }
+
+.grad-text { background: linear-gradient(100deg, #c084fc 0%, #a855f7 40%, #8000ff 100%); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: .08em; }
+
+.reveal { opacity: 0; transform: translateY(20px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+.reveal.in { opacity: 1; transform: none; }
+
+/* Hero: janelas abstratas em perspectiva */
+.stage { perspective: 1600px; }
+.tilt { transform: rotateY(-17deg) rotateX(7deg) rotateZ(1deg); transform-style: preserve-3d; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+.stage:hover .tilt { transform: rotateY(-9deg) rotateX(3deg); }
+.rise { animation: rise 1s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(26px); } }
+.spark { animation: spark 4.5s ease-in-out infinite; }
+@keyframes spark { 50% { opacity: .25; } }
+
+.progress { transform-origin: left top; transition: transform 1.4s cubic-bezier(.4,0,.2,1); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .reveal { opacity: 1; transform: none; }
+}
