@@ -1,8 +1,8 @@
 import { Reveal } from '../components/Reveal'
 import { SERVICOS } from '../content'
 
-/* Grade assimétrica: 7/5 na primeira linha, 5/7 na segunda */
-const spans = ['lg:col-span-7', 'lg:col-span-5', 'lg:col-span-5', 'lg:col-span-7']
+/* Grade assimétrica: 7/5 na primeira linha, 4/4/4 na segunda */
+const spans = ['lg:col-span-7', 'lg:col-span-5', 'lg:col-span-4', 'lg:col-span-4', 'lg:col-span-4']
 
 export function Services() {
   return (

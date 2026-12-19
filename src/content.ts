@@ -1,4 +1,4 @@
-import { AppWindow, MousePointerClick, PanelsTopLeft, PenTool } from 'lucide-react'
+import { AppWindow, Megaphone, MousePointerClick, PanelsTopLeft, PenTool } from 'lucide-react'
 
 export const NAV = [
   { id: 'inicio', label: 'Início' },
@@ -12,6 +12,7 @@ export const SERVICOS = [
   { icon: PanelsTopLeft, titulo: 'Criação de Sites', texto: 'Sites institucionais personalizados, modernos e responsivos para apresentar sua empresa profissionalmente.' },
   { icon: MousePointerClick, titulo: 'Landing Pages', texto: 'Páginas estratégicas desenvolvidas para apresentar produtos, serviços e converter visitantes em clientes.' },
   { icon: AppWindow, titulo: 'Sistemas e Aplicações Web', texto: 'Soluções digitais personalizadas para otimizar processos e facilitar a gestão de negócios.' },
+  { icon: Megaphone, titulo: 'Impulsionamento Digital', texto: 'Anúncios no Instagram e no Google para mostrar seu negócio a quem está procurando o que você oferece.' },
   { icon: PenTool, titulo: 'Experiência e Design', texto: 'Interfaces intuitivas, identidade visual digital e experiências pensadas para seus clientes.' },
 ]
 
